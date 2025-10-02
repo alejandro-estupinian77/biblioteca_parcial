@@ -52,10 +52,16 @@ app.get('/api/libros', erroresServidor, (req, res) =>{
 app.get('/api/libros/:id', erroresServidor, (req, res) =>{
 
     const {idLibro} = req.params.id;
-    console.log(idLibro);
 
+    if(!validateUUID(idLibro)){
+        return res.status(400).json({
+            success: false,
+            message: 'UUID no válido'
+        });
+    }
+    
     const libroEncontrado = libros.find(l => l.id === idLibro);
-    console.log(libroEncontrado);
+
 
     if(!libroEncontrado){
         return res.status(404).json({
